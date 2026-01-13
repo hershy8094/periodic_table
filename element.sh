@@ -19,5 +19,8 @@ else
     NUM=$($PSQL "SELECT atomic_number FROM elements WHERE name = $NAME")
     SYM=$($PSQL "SELECT symbol FROM elements WHERE name = $NAME")
   fi
-  echo "The element with atomic number $NUM is $NAME ($SYM)."
+  echo $($PSQL "select * from elements join properties using (atomic_number) join types using (type_id) WHERE atomic_number = $NUM") | while IFS="|" read  G G SYM NAME MASS MELT BOIL TYPE
+  do
+    echo "The element with atomic number $NUM is $NAME ($SYM). It's a $TYPE, with a mass of $MASS amu. $NAME has a melting point of $MELT celsius and a boiling point of $BOIL celsius."
+  done
 fi
