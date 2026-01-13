@@ -12,12 +12,12 @@ else
   elif [[ $1 =~ ^[A-Z][a-z]?$ ]]
   then
     SYM=$1
-    NUM=$($PSQL "SELECT atomic_number FROM elements WHERE symbol = $SYM")
-    NAME=$($PSQL "SELECT name FROM elements WHERE symbol = $SYM")
+    NUM=$($PSQL "SELECT atomic_number FROM elements WHERE symbol = '$SYM'")
+    NAME=$($PSQL "SELECT name FROM elements WHERE symbol = '$SYM'")
   else
     NAME=$1
-    NUM=$($PSQL "SELECT atomic_number FROM elements WHERE name = $NAME")
-    SYM=$($PSQL "SELECT symbol FROM elements WHERE name = $NAME")
+    NUM=$($PSQL "SELECT atomic_number FROM elements WHERE name = '$NAME'")
+    SYM=$($PSQL "SELECT symbol FROM elements WHERE name = '$NAME'")
   fi
   echo $($PSQL "select * from elements join properties using (atomic_number) join types using (type_id) WHERE atomic_number = $NUM") | while IFS="|" read  G G SYM NAME MASS MELT BOIL TYPE
   do
